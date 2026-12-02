@@ -1,0 +1,363 @@
+{% extends "base.html" %}
+
+{% block title %}HR Preparation - SmartInterview{% endblock %}
+
+{% block content %}
+<div class="hr-level-page">
+
+    <section class="hr-level-hero">
+        <div class="hr-hero-main">
+            <div class="hr-hero-icon"><i class="fa-solid fa-users"></i></div>
+            <div>
+                <p class="section-kicker">HR INTERVIEW PREPARATION</p>
+                <h1>HR Preparation</h1>
+                <p>Learn step by step, improve your answers and unlock higher interview levels.</p>
+            </div>
+        </div>
+        <div class="hr-level-quote"><i class="fa-regular fa-lightbulb"></i><span>“Preparation turns nervousness into
+                confidence.”</span><small>— SmartInterview</small></div>
+        <div class="hr-level-stats">
+            <div><i class="fa-regular fa-file-lines"></i><strong>{{ total_questions }}</strong><span>Questions</span>
+            </div>
+            <div><i class="fa-regular fa-folder-open"></i><strong>6</strong><span>Categories</span></div>
+            <div><i class="fa-solid fa-layer-group"></i><strong>3</strong><span>Levels</span></div>
+            <div><i class="fa-solid fa-chart-line"></i><strong id="hrProgressText">0%</strong><span>Progress</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="hr-level-intro">
+        <div>
+            <h2>Choose a Category</h2>
+            <p>Start with Basic, unlock Intermediate, then reach Advanced. Completed levels stay available for revision.
+            </p>
+        </div>
+        <div class="hr-overall-progress">
+            <div><span>Overall Progress</span><strong id="hrOverallCount">0 / 90</strong></div>
+            <div class="hr-progress-track">
+                <div id="hrOverallFill"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="hrCategoryGrid" class="hr-category-grid"></section>
+
+    <section id="hrLevelArea" class="hr-level-area" hidden>
+        <div class="hr-area-top">
+            <div>
+                <button type="button" id="hrBackCategories" class="hr-back-btn"><i class="fa-solid fa-arrow-left"></i>
+                    All Categories</button>
+                <p class="section-kicker">CATEGORY</p>
+                <h2 id="hrSelectedCategory"></h2>
+                <p id="hrSelectedDescription"></p>
+            </div>
+            <div class="hr-category-progress"><strong id="hrCategoryDone">0 / 15</strong><span>Questions
+                    completed</span></div>
+        </div>
+        <div id="hrLevelCards" class="hr-level-cards"></div>
+    </section>
+
+    <section id="hrQuestionArea" class="hr-question-area" hidden>
+        <div class="hr-area-top">
+            <div>
+                <button type="button" id="hrBackLevels" class="hr-back-btn"><i class="fa-solid fa-arrow-left"></i> Back
+                    to Levels</button>
+                <p class="section-kicker" id="hrQuestionKicker"></p>
+                <h2 id="hrSelectedLevel"></h2>
+                <p>Complete these 5 questions to continue to the next level.</p>
+            </div>
+            <div class="hr-category-progress"><strong id="hrLevelDone">0 / 5</strong><span>Level progress</span></div>
+        </div>
+        <div id="hrQuestionCards" class="hr-question-cards"></div>
+    </section>
+
+    <section id="hrDetailArea" class="hr-detail-area" hidden>
+        <div class="hr-detail-top">
+            <button type="button" id="hrBackQuestions" class="hr-back-btn"><i class="fa-solid fa-arrow-left"></i> Back
+                to Questions</button>
+            <div id="hrDetailBadges"></div>
+        </div>
+        <div class="hr-detail-grid">
+            <main class="hr-detail-main">
+                <div class="hr-detail-meta"><span id="hrDetailNumber"></span><span id="hrDetailCategory"></span><span
+                        id="hrDetailLevel"></span></div>
+                <h2 id="hrDetailQuestion"></h2>
+                <div class="hr-content-block">
+                    <div class="hr-block-title"><span>🎯</span>
+                        <h3>What Interviewer Wants</h3>
+                    </div>
+                    <ul id="hrWhat"></ul>
+                </div>
+                <div class="hr-content-block">
+                    <div class="hr-block-title"><span>🧩</span>
+                        <h3>Best Answer Structure</h3>
+                    </div>
+                    <div id="hrStructure" class="hr-structure"></div>
+                </div>
+                <div class="hr-content-block hr-sample">
+                    <div class="hr-block-title"><span>💬</span>
+                        <h3>Sample Answer</h3>
+                    </div>
+                    <p id="hrSample"></p>
+                </div>
+                <div class="hr-two-col">
+                    <div class="hr-mini-card">
+                        <div class="hr-block-title"><span>⚠️</span>
+                            <h3>Common Mistakes</h3>
+                        </div>
+                        <ul id="hrAvoid"></ul>
+                    </div>
+                    <div class="hr-mini-card tip">
+                        <div class="hr-block-title"><span>💡</span>
+                            <h3>Interview Tip</h3>
+                        </div>
+                        <p id="hrTip"></p>
+                    </div>
+                </div>
+            </main>
+            <aside class="hr-practice-card">
+                <div class="hr-practice-head">
+                    <div>
+                        <p>PRACTICE THIS QUESTION</p>
+                        <h3>Your Answer</h3>
+                    </div><span id="hrStatus">Not completed</span>
+                </div>
+                <textarea id="hrAnswer" rows="9" placeholder="Write your answer in your own words..."></textarea>
+                <button type="button" id="hrCheck" class="hr-primary-btn"><i class="fa-solid fa-check"></i> Check My
+                    Answer</button>
+                <button type="button" id="hrComplete" class="hr-secondary-btn"><i class="fa-solid fa-circle-check"></i>
+                    Mark as Completed</button>
+                <div id="hrFeedback" class="hr-feedback" hidden></div>
+                <button type="button" id="hrRevise" class="hr-revise-btn"><i class="fa-solid fa-rotate-left"></i> Save &
+                    Revise Later</button>
+            </aside>
+        </div>
+    </section>
+
+</div>
+
+<script id="hr-level-data" type="application/json">{{ hr_categories|tojson }}</script>
+<script>
+    (() => {
+        const data = JSON.parse(document.getElementById('hr-level-data').textContent);
+        const categories = [...new Set(data.map(q => q.category))];
+        const categoryInfo = {
+            "About You": ["fa-user", "pink", "Introduce yourself, your strengths, weaknesses and what makes you unique."],
+            "Career & Goals": ["fa-bullseye", "purple", "Your career direction, motivation, goals and future plans."],
+            "Company & Job": ["fa-building", "green", "Why you want to join, what you know and what you can contribute."],
+            "Behavioral & Situational": ["fa-gears", "plum", "How you handle challenges, conflicts, pressure and real situations."],
+            "Fresher Questions": ["fa-graduation-cap", "rose", "Questions about projects, learning ability, skills and starting your career."],
+            "Workplace Readiness": ["fa-briefcase", "blue", "Teamwork, communication, relocation, work culture and professional habits."]
+        };
+        const levels = ["Basic", "Intermediate", "Advanced"];
+        const key = 'smartInterviewHRProgress_v3';
+        let progress = JSON.parse(localStorage.getItem(key) || '{}');
+        let selectedCategory = null, selectedLevel = null, selectedId = null;
+
+        function save() { localStorage.setItem(key, JSON.stringify(progress)); updateStats(); }
+        function state(id) { return progress[id] || { completed: false, answer: '', score: null, revisits: 0 }; }
+        function questions(cat, lvl) { return data.filter(q => q.category === cat && q.level === lvl); }
+        function completedCount(arr) { return arr.filter(q => state(q.id).completed).length; }
+        function levelUnlocked(cat, lvl) {
+            if (lvl === 'Basic') return true;
+            const prev = lvl === 'Intermediate' ? 'Basic' : 'Intermediate';
+            return completedCount(questions(cat, prev)) === 5;
+        }
+        function categoryDone(cat) { return completedCount(data.filter(q => q.category === cat)); }
+        function totalDone() { return completedCount(data); }
+        function esc(s) { const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
+
+        function updateStats() {
+            const done = totalDone(), total = data.length, pct = Math.round(done / total * 100);
+            document.getElementById('hrProgressText').textContent = pct + '%';
+            document.getElementById('hrOverallCount').textContent = done + ' / ' + total;
+            document.getElementById('hrOverallFill').style.width = pct + '%';
+            document.getElementById('hrCategoryGrid').querySelectorAll('[data-cat-progress]').forEach(el => {
+                const c = el.dataset.catProgress; const n = categoryDone(c); el.textContent = n + '/15 completed';
+            });
+        }
+
+        function renderCategories() {
+            const grid = document.getElementById('hrCategoryGrid');
+            grid.innerHTML = categories.map(cat => {
+                const [icon, color, desc] = categoryInfo[cat];
+                const done = categoryDone(cat);
+                return `<button class="hr-category-card ${color}" data-category="${esc(cat)}">
+                <span class="hr-cat-icon"><i class="fa-solid ${icon}"></i></span>
+                <span class="hr-cat-body"><strong>${esc(cat)}</strong><small>15 Questions • 3 Levels</small><em>${esc(desc)}</em><b data-cat-progress="${esc(cat)}">${done}/15 completed</b></span>
+                <span class="hr-cat-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </button>`;
+            }).join('');
+            grid.querySelectorAll('.hr-category-card').forEach(btn => btn.addEventListener('click', () => openCategory(btn.dataset.category)));
+        }
+
+        function openCategory(cat) {
+            selectedCategory = cat;
+            document.getElementById('hrSelectedCategory').textContent = cat;
+            document.getElementById('hrSelectedDescription').textContent = categoryInfo[cat][2];
+            document.getElementById('hrCategoryDone').textContent = categoryDone(cat) + ' / 15';
+            renderLevels();
+            document.getElementById('hrCategoryGrid').hidden = true;
+            document.querySelector('.hr-level-intro').hidden = true;
+            document.getElementById('hrLevelArea').hidden = false;
+            document.getElementById('hrQuestionArea').hidden = true;
+            document.getElementById('hrDetailArea').hidden = true;
+            document.getElementById('hrLevelArea').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        function renderLevels() {
+            const wrap = document.getElementById('hrLevelCards');
+            wrap.innerHTML = levels.map((lvl, i) => {
+                const qs = questions(selectedCategory, lvl), done = completedCount(qs), unlocked = levelUnlocked(selectedCategory, lvl);
+                const pct = Math.round(done / 5 * 100);
+                const status = unlocked ? (done === 5 ? 'Completed' : 'Unlocked') : 'Locked';
+                return `<button class="hr-level-card level-${i + 1} ${unlocked ? '' : 'locked'}" data-level="${lvl}" ${unlocked ? '' : 'disabled'}>
+                <span class="hr-level-number">${i + 1}</span>
+                <span class="hr-level-content"><strong>${lvl}</strong><small>5 Questions</small><span class="hr-mini-progress"><i style="width:${pct}%"></i></span><em>${done}/5 completed</em></span>
+                <span class="hr-level-status">${unlocked ? (done === 5 ? '✓ Completed' : 'Start Level') : '🔒 Locked'}</span>
+            </button>`;
+            }).join('');
+            wrap.querySelectorAll('.hr-level-card:not(.locked)').forEach(btn => btn.addEventListener('click', () => openLevel(btn.dataset.level)));
+        }
+
+        function openLevel(lvl) {
+            selectedLevel = lvl;
+            document.getElementById('hrSelectedLevel').textContent = lvl + ' Level';
+            document.getElementById('hrQuestionKicker').textContent = selectedCategory.toUpperCase();
+            document.getElementById('hrLevelDone').textContent = completedCount(questions(selectedCategory, lvl)) + ' / 5';
+            renderQuestions();
+            document.getElementById('hrLevelArea').hidden = true;
+            document.getElementById('hrQuestionArea').hidden = false;
+            document.getElementById('hrDetailArea').hidden = true;
+            document.getElementById('hrQuestionArea').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        function renderQuestions() {
+            const qs = questions(selectedCategory, selectedLevel);
+            document.getElementById('hrQuestionCards').innerHTML = qs.map((q, i) => {
+                const st = state(q.id);
+                return `<button class="hr-question-card ${st.completed ? 'completed' : ''}" data-id="${q.id}">
+                <span class="hr-q-num">${String(i + 1).padStart(2, '0')}</span>
+                <span class="hr-q-text"><strong>${esc(q.question)}</strong><small>${esc(q.tip)}</small></span>
+                <span class="hr-q-status ${st.completed ? 'done' : ''}">${st.completed ? '✓ Completed' : 'Not Started'}</span>
+                <i class="fa-solid fa-arrow-right hr-q-arrow"></i>
+            </button>`;
+            }).join('');
+            document.querySelectorAll('.hr-question-card').forEach(btn => btn.addEventListener('click', () => openDetail(Number(btn.dataset.id))));
+        }
+
+        function fillList(id, arr) { document.getElementById(id).innerHTML = arr.map(x => `<li>${esc(x)}</li>`).join(''); }
+
+        function openDetail(id) {
+            selectedId = id; const q = data.find(x => x.id === id); const st = state(id);
+            document.getElementById('hrDetailNumber').textContent = 'Question ' + String(questions(q.category, q.level).findIndex(x => x.id === id) + 1).padStart(2, '0');
+            document.getElementById('hrDetailCategory').textContent = q.category;
+            document.getElementById('hrDetailLevel').textContent = q.level;
+            document.getElementById('hrDetailQuestion').textContent = q.question;
+            fillList('hrWhat', q.what); fillList('hrAvoid', q.avoid);
+            document.getElementById('hrStructure').innerHTML = q.structure.map((x, i) => `<strong>${esc(x)}</strong>${i < q.structure.length - 1 ? '<span>→</span>' : ''}`).join('');
+            document.getElementById('hrSample').textContent = q.sample;
+            document.getElementById('hrTip').textContent = q.tip;
+            document.getElementById('hrAnswer').value = st.answer || '';
+            document.getElementById('hrFeedback').hidden = true;
+            document.getElementById('hrStatus').textContent = st.completed ? '✓ Completed' : 'Not completed';
+            document.getElementById('hrStatus').classList.toggle('done', st.completed);
+            document.getElementById('hrQuestionArea').hidden = true; document.getElementById('hrDetailArea').hidden = false;
+            document.getElementById('hrDetailArea').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        function checkAnswer() {
+            const q = data.find(x => x.id === selectedId); const answer = document.getElementById('hrAnswer').value.trim();
+            if (answer.length < 20) { document.getElementById('hrFeedback').hidden = false; document.getElementById('hrFeedback').innerHTML = '<strong>Add a little more detail.</strong><p>Write at least a few complete sentences so you can properly practice the answer.</p>'; return; }
+            const words = answer.split(/\s+/).filter(Boolean).length;
+            const points = [words >= 45, words >= 25, /[.?!]/.test(answer), /(example|project|experience|learned|result|because|first|then|action|skill|goal)/i.test(answer)];
+            const score = Math.min(10, 4 + points.filter(Boolean).length * 1.5);
+            const qst = state(selectedId); qst.answer = answer; qst.score = Math.round(score); qst.completed = true; qst.revisits = (qst.revisits || 0) + 1; progress[selectedId] = qst; save();
+            document.getElementById('hrStatus').textContent = '✓ Completed'; document.getElementById('hrStatus').classList.add('done');
+            document.getElementById('hrFeedback').hidden = false;
+            document.getElementById('hrFeedback').innerHTML = `<strong>Practice Score: ${Math.round(score)}/10</strong><ul><li>${words >= 45 ? 'Good detail and length.' : 'Add more detail and one clear example.'}</li><li>${points[3] ? 'You included useful interview-focused content.' : 'Add a reason, example, action or result.'}</li><li>${points[2] ? 'Your answer is written in complete sentences.' : 'Use complete sentences and a clear flow.'}</li></ul>`;
+            renderCategories();
+            showNextQuestionButton();
+        }
+
+        function completeQuestion() {
+            const qst = state(selectedId); qst.answer = document.getElementById('hrAnswer').value.trim(); qst.completed = true; qst.revisits = (qst.revisits || 0) + 1; progress[selectedId] = qst; save();
+            document.getElementById('hrStatus').textContent = '✓ Completed'; document.getElementById('hrStatus').classList.add('done');
+            document.getElementById('hrFeedback').hidden = false; document.getElementById('hrFeedback').innerHTML = '<strong>Question completed.</strong><p>This question is now saved in your revision history. You can return to it anytime.</p>';
+            renderCategories();
+            showNextQuestionButton();
+        }
+
+        function reviseLater() {
+            const qst = state(selectedId); qst.answer = document.getElementById('hrAnswer').value.trim(); qst.revisits = (qst.revisits || 0) + 1; progress[selectedId] = qst; save();
+            document.getElementById('hrFeedback').hidden = false; document.getElementById('hrFeedback').innerHTML = '<strong>Saved for revision.</strong><p>Your answer is saved in this browser. You can return to this question from its completed level.</p>';
+            showNextQuestionButton();
+        }
+
+        function showNextQuestionButton() {
+    const currentQuestion = data.find(x => x.id === selectedId);
+    const levelQuestions = questions(
+        currentQuestion.category,
+        currentQuestion.level
+    );
+
+    const currentIndex = levelQuestions.findIndex(
+        x => x.id === selectedId
+    );
+
+    let button = document.getElementById('hrNextQuestion');
+
+    if (!button) {
+        button = document.createElement('button');
+        button.id = 'hrNextQuestion';
+        button.type = 'button';
+        button.className = 'btn btn-primary';
+        button.style.marginTop = '16px';
+
+        document.getElementById('hrFeedback').after(button);
+    }
+
+    if (currentIndex < levelQuestions.length - 1) {
+        button.textContent = 'Next Question →';
+        button.hidden = false;
+
+        button.onclick = function () {
+            openDetail(levelQuestions[currentIndex + 1].id);
+        };
+    } else {
+        button.textContent = 'Back to Questions';
+        button.hidden = false;
+
+        button.onclick = function () {
+            document.getElementById('hrDetailArea').hidden = true;
+            document.getElementById('hrQuestionArea').hidden = false;
+            renderQuestions();
+
+            document.getElementById('hrQuestionArea').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        };
+    }
+}
+
+        document.getElementById('hrBackCategories').onclick = () => { document.getElementById('hrLevelArea').hidden = true; document.getElementById('hrCategoryGrid').hidden = false; document.querySelector('.hr-level-intro').hidden = false; renderCategories(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        document.getElementById('hrBackLevels').onclick = () => { document.getElementById('hrQuestionArea').hidden = true; document.getElementById('hrLevelArea').hidden = false; renderLevels(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        document.getElementById('hrBackQuestions').onclick = () => { document.getElementById('hrDetailArea').hidden = true; document.getElementById('hrQuestionArea').hidden = false; renderQuestions(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        document.getElementById('hrCheck').onclick = checkAnswer;
+        document.getElementById('hrComplete').onclick = completeQuestion;
+        document.getElementById('hrRevise').onclick = reviseLater;
+
+        renderCategories(); updateStats();
+    })();
+</script>
+{% endblock %}

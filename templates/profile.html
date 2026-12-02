@@ -1,0 +1,319 @@
+{% extends "base.html" %}
+
+{% block title %}Profile | SmartInterview{% endblock %}
+
+{% block content %}
+
+<div class="page-container profile-page">
+
+    <!-- ================= PROFILE HEADER ================= -->
+    <div class="page-title profile-page-title">
+
+        <span class="quiz-badge">
+            <i class="fa-solid fa-user"></i>
+            My Profile
+        </span>
+
+        <h1>
+            Profile
+        </h1>
+
+        <p>
+            View your account information and interview preparation progress.
+        </p>
+
+    </div>
+
+
+    <!-- ================= PROFILE LAYOUT ================= -->
+    <div class="profile-layout">
+
+        <!-- ================= USER CARD ================= -->
+        <div class="profile-user-card">
+
+            <div class="profile-avatar">
+                {{ current_user.name[0]|upper }}
+            </div>
+
+            <h2>
+                {{ current_user.name }}
+            </h2>
+
+            <p class="profile-user-role">
+                {{ current_user.role }}
+            </p>
+
+            <div class="profile-user-email">
+                <i class="fa-solid fa-envelope"></i>
+                <span>{{ current_user.email }}</span>
+            </div>
+
+        </div>
+
+
+        <!-- ================= ACCOUNT INFORMATION ================= -->
+        <div class="profile-info-card">
+
+            <div class="profile-card-heading">
+
+                <div>
+                    <span class="section-mini-label">
+                        Account
+                    </span>
+
+                    <h2>
+                        Account Information
+                    </h2>
+                </div>
+
+                <div class="profile-heading-icon">
+                    <i class="fa-solid fa-id-card"></i>
+                </div>
+
+            </div>
+
+
+            <div class="profile-info-list">
+
+                <!-- NAME -->
+                <div class="profile-info-row">
+
+                    <div class="profile-info-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div class="profile-info-content">
+
+                        <span class="profile-info-label">
+                            Full Name
+                        </span>
+
+                        <strong>
+                            {{ current_user.name }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EMAIL -->
+                <div class="profile-info-row">
+
+                    <div class="profile-info-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+
+                    <div class="profile-info-content">
+
+                        <span class="profile-info-label">
+                            Email Address
+                        </span>
+
+                        <strong>
+                            {{ current_user.email }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ROLE -->
+                <div class="profile-info-row">
+
+                    <div class="profile-info-icon">
+                        <i class="fa-solid fa-user-tag"></i>
+                    </div>
+
+                    <div class="profile-info-content">
+
+                        <span class="profile-info-label">
+                            Account Type
+                        </span>
+
+                        <strong>
+                            {{ current_user.role }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= PERFORMANCE ================= -->
+    <section class="profile-performance-section">
+
+        <div class="dashboard-section-heading">
+
+            <div>
+
+                <span class="section-mini-label">
+                    Performance
+                </span>
+
+                <h2>
+                    Your Preparation Statistics
+                </h2>
+
+                <p>
+                    Keep practicing to improve your interview performance.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="profile-stats-grid">
+
+            <!-- TOTAL ATTEMPTS -->
+            <div class="profile-stat-card">
+
+                <div class="profile-stat-icon">
+                    <i class="fa-solid fa-clipboard-check"></i>
+                </div>
+
+                <div>
+
+                    <span class="profile-stat-label">
+                        Total Attempts
+                    </span>
+
+                    <strong class="profile-stat-number">
+                        {{ stats["attempts"] }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- BEST SCORE -->
+            <div class="profile-stat-card">
+
+                <div class="profile-stat-icon">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+
+                <div>
+
+                    <span class="profile-stat-label">
+                        Best Score
+                    </span>
+
+                    <strong class="profile-stat-number">
+                        {{ stats["best_score"] }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- CORRECT ANSWERS -->
+            <div class="profile-stat-card">
+
+                <div class="profile-stat-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <div>
+
+                    <span class="profile-stat-label">
+                        Correct Answers
+                    </span>
+
+                    <strong class="profile-stat-number">
+                        {{ stats["total_score"] }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUESTIONS -->
+            <div class="profile-stat-card">
+
+                <div class="profile-stat-icon">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+
+                <div>
+
+                    <span class="profile-stat-label">
+                        Questions Practiced
+                    </span>
+
+                    <strong class="profile-stat-number">
+                        {{ stats["total_questions"] }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= PREPARATION REMINDER ================= -->
+    <section class="profile-reminder">
+
+        <div class="profile-reminder-icon">
+            <i class="fa-solid fa-bullseye"></i>
+        </div>
+
+        <div class="profile-reminder-content">
+
+            <span>
+                Keep Going
+            </span>
+
+            <h3>
+                Your progress grows with consistent practice.
+            </h3>
+
+            <p>
+                Practice Technical and Aptitude quizzes,
+                study HR questions, and use Mock Interview
+                to prepare for real interview situations.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= PROFILE ACTIONS ================= -->
+    <div class="profile-actions">
+
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="profile-action-btn"
+        >
+            <i class="fa-solid fa-chart-line"></i>
+            Back to Dashboard
+        </a>
+
+        <a
+            href="{{ url_for('mock_interview') }}"
+            class="profile-action-btn profile-secondary-btn"
+        >
+            <i class="fa-solid fa-user-tie"></i>
+            Practice Mock Interview
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

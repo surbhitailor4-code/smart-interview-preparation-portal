@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Question | SmartInterview{% endblock %}
+
+{% block content %}
+<div class="page-container admin-page admin-edit-page">
+    <div class="page-title admin-page-heading">
+        <span class="quiz-badge"><i class="fa-solid fa-pen"></i> Question Management</span>
+        <h1>Edit Question</h1>
+        <p>Update the question details below.</p>
+    </div>
+
+    <section class="admin-section">
+        <form class="admin-form" method="POST">
+            <div class="admin-form-grid">
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select class="form-control" id="category" name="category" required>
+                        <option value="Technical" {% if question['category'] == 'Technical' %}selected{% endif %}>Technical</option>
+                        <option value="Aptitude" {% if question['category'] == 'Aptitude' %}selected{% endif %}>Aptitude</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="topic">Topic</label>
+                    <input class="form-control" id="topic" name="topic" value="{{ question['topic'] }}" required>
+                </div>
+                <div class="form-group admin-full-width">
+                    <label for="question">Question</label>
+                    <textarea class="form-control" id="question" name="question" rows="3" required>{{ question['question'] }}</textarea>
+                </div>
+                {% for letter in ['a', 'b', 'c', 'd'] %}
+                <div class="form-group">
+                    <label for="option_{{ letter }}">Option {{ letter|upper }}</label>
+                    <input class="form-control" id="option_{{ letter }}" name="option_{{ letter }}" value="{{ question['option_' ~ letter] }}" required>
+                </div>
+                {% endfor %}
+                <div class="form-group">
+                    <label for="correct_option">Correct Option</label>
+                    <select class="form-control" id="correct_option" name="correct_option" required>
+                        {% for letter in ['A', 'B', 'C', 'D'] %}
+                        <option value="{{ letter }}" {% if question['correct_option'] == letter %}selected{% endif %}>{{ letter }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="difficulty">Difficulty</label>
+                    <select class="form-control" id="difficulty" name="difficulty" required>
+                        {% for level in ['Easy', 'Medium', 'Hard'] %}
+                        <option value="{{ level }}" {% if question['difficulty'] == level %}selected{% endif %}>{{ level }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group admin-full-width">
+                    <label for="explanation">Explanation</label>
+                    <textarea class="form-control" id="explanation" name="explanation" rows="2" required>{{ question['explanation'] }}</textarea>
+                </div>
+            </div>
+            <div class="admin-form-actions">
+                <button class="full-btn admin-submit-btn" type="submit"><i class="fa-solid fa-floppy-disk"></i> Save Changes</button>
+                <a class="admin-cancel-link" href="{{ url_for('admin_dashboard') }}">Cancel</a>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}

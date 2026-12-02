@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category }} Quiz | SmartInterview{% endblock %}
+
+{% block content %}
+
+<div class="page-container quiz-container">
+
+    <!-- ================= PAGE HEADER ================= -->
+
+    <div class="page-title">
+
+        <span class="quiz-badge">
+            {{ category }} Quiz
+        </span>
+
+        <h1>
+            {{ category }} Quiz
+        </h1>
+
+        <p>
+            Test your knowledge with randomly selected questions.
+            Each attempt gives you a fresh set of questions.
+        </p>
+
+    </div>
+
+
+    <!-- ================= QUIZ FORM ================= -->
+
+    <form
+        method="POST"
+        action="{{ url_for('submit_quiz') }}"
+        class="quiz-form"
+    >
+
+        <!-- Category -->
+        <input
+            type="hidden"
+            name="category"
+            value="{{ category }}"
+        >
+
+
+        <!-- ================= QUESTIONS ================= -->
+
+        {% for question in questions %}
+
+        <div class="question-card">
+
+            <!-- Question number -->
+
+            <div class="question-header">
+
+                <span class="question-number">
+                    Question {{ loop.index }} of {{ total }}
+                </span>
+
+                <span class="question-difficulty {{ question['difficulty']|lower }}">
+                    {{ question["difficulty"] }}
+                </span>
+
+            </div>
+
+
+            <!-- Topic -->
+
+            <div class="question-topic">
+                {{ question["topic"] }}
+            </div>
+
+
+            <!-- Question -->
+
+            <h3 class="question-text">
+                {{ question["question"] }}
+            </h3>
+
+
+            <!-- IMPORTANT:
+                 This hidden field sends the question ID
+                 to the Flask backend.
+            -->
+
+            <input
+                type="hidden"
+                name="question_id"
+                value="{{ question['id'] }}"
+            >
+
+
+            <!-- ================= OPTIONS ================= -->
+
+            <div class="options">
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="answer_{{ question['id'] }}"
+                        value="A"
+                        required
+                    >
+
+                    <span class="option-letter">
+                        A
+                    </span>
+
+                    <span class="option-text">
+                        {{ question["option_a"] }}
+                    </span>
+
+                </label>
+
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="answer_{{ question['id'] }}"
+                        value="B"
+                    >
+
+                    <span class="option-letter">
+                        B
+                    </span>
+
+                    <span class="option-text">
+                        {{ question["option_b"] }}
+                    </span>
+
+                </label>
+
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="answer_{{ question['id'] }}"
+                        value="C"
+                    >
+
+                    <span class="option-letter">
+                        C
+                    </span>
+
+                    <span class="option-text">
+                        {{ question["option_c"] }}
+                    </span>
+
+                </label>
+
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="answer_{{ question['id'] }}"
+                        value="D"
+                    >
+
+                    <span class="option-letter">
+                        D
+                    </span>
+
+                    <span class="option-text">
+                        {{ question["option_d"] }}
+                    </span>
+
+                </label>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+
+        <!-- ================= SUBMIT ================= -->
+
+        <div class="quiz-submit-area">
+
+            <p class="quiz-submit-note">
+                Make sure you have answered all questions before submitting.
+            </p>
+
+            <button
+                type="submit"
+                class="submit-btn"
+            >
+                Submit Quiz
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}s

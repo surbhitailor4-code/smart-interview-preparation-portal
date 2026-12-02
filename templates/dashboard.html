@@ -1,0 +1,524 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | SmartInterview{% endblock %}
+
+{% block content %}
+
+<div class="page-container dashboard-page">
+
+    <!-- ================= DASHBOARD HEADER ================= -->
+    <div class="page-title dashboard-title">
+
+        <span class="quiz-badge">
+            <i class="fa-solid fa-chart-line"></i>
+            Your Progress
+        </span>
+
+        <h1>
+            Welcome, {{ current_user.name }} 
+        </h1>
+
+        <p>
+            Track your interview preparation, practice regularly,
+            and improve your performance step by step.
+        </p>
+
+    </div>
+
+
+    <!-- ================= STAT CARDS ================= -->
+    <div class="dashboard-stats">
+
+        <!-- TOTAL ATTEMPTS -->
+        <div class="dashboard-stat-card">
+
+            <div class="dashboard-stat-icon">
+                <i class="fa-solid fa-clipboard-check"></i>
+            </div>
+
+            <div class="dashboard-stat-content">
+
+                <span class="dashboard-stat-label">
+                    Total Attempts
+                </span>
+
+                <strong class="dashboard-stat-number">
+                    {{ stats["attempts"] }}
+                </strong>
+
+                <span class="dashboard-stat-description">
+                    Quizzes completed
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- BEST SCORE -->
+        <div class="dashboard-stat-card">
+
+            <div class="dashboard-stat-icon">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+
+            <div class="dashboard-stat-content">
+
+                <span class="dashboard-stat-label">
+                    Best Score
+                </span>
+
+                <strong class="dashboard-stat-number">
+                    {{ stats["best_score"] }}
+                </strong>
+
+                <span class="dashboard-stat-description">
+                    Highest correct answers
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- CORRECT ANSWERS -->
+        <div class="dashboard-stat-card">
+
+            <div class="dashboard-stat-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <div class="dashboard-stat-content">
+
+                <span class="dashboard-stat-label">
+                    Correct Answers
+                </span>
+
+                <strong class="dashboard-stat-number">
+                    {{ stats["total_score"] }}
+                </strong>
+
+                <span class="dashboard-stat-description">
+                    Total correct answers
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUESTIONS PRACTICED -->
+        <div class="dashboard-stat-card">
+
+            <div class="dashboard-stat-icon">
+                <i class="fa-solid fa-list-check"></i>
+            </div>
+
+            <div class="dashboard-stat-content">
+
+                <span class="dashboard-stat-label">
+                    Questions Practiced
+                </span>
+
+                <strong class="dashboard-stat-number">
+                    {{ stats["total_questions"] }}
+                </strong>
+
+                <span class="dashboard-stat-description">
+                    Questions attempted
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= PREPARATION MODULES ================= -->
+    <section class="dashboard-section">
+
+        <div class="dashboard-section-heading">
+
+            <div>
+
+                <span class="section-mini-label">
+                    Practice Areas
+                </span>
+
+                <h2>
+                    Continue Your Preparation
+                </h2>
+
+                <p>
+                    Choose a section and keep improving your interview skills.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-module-grid">
+
+            <!-- TECHNICAL -->
+            <a
+                href="{{ url_for('technical') }}"
+                class="dashboard-module-card"
+            >
+
+                <div class="dashboard-module-icon technical-icon">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+
+                <div class="dashboard-module-content">
+
+                    <h3>
+                        Technical Preparation
+                    </h3>
+
+                    <p>
+                        Practice programming, web development,
+                        database and computer fundamentals.
+                    </p>
+
+                    <span class="dashboard-module-link">
+                        Start Technical Quiz
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- APTITUDE -->
+            <a
+                href="{{ url_for('aptitude') }}"
+                class="dashboard-module-card"
+            >
+
+                <div class="dashboard-module-icon aptitude-icon">
+                    <i class="fa-solid fa-calculator"></i>
+                </div>
+
+                <div class="dashboard-module-content">
+
+                    <h3>
+                        Aptitude Practice
+                    </h3>
+
+                    <p>
+                        Improve your quantitative aptitude,
+                        logical reasoning and problem-solving skills.
+                    </p>
+
+                    <span class="dashboard-module-link">
+                        Start Aptitude Quiz
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- HR PREPARATION -->
+            <a
+                href="{{ url_for('hr') }}"
+                class="dashboard-module-card"
+            >
+
+                <div class="dashboard-module-icon hr-icon">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+
+                <div class="dashboard-module-content">
+
+                    <h3>
+                        HR Preparation
+                    </h3>
+
+                    <p>
+                        Learn how to answer common HR questions
+                        with simple and effective approaches.
+                    </p>
+
+                    <span class="dashboard-module-link">
+                        Explore HR Preparation
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- MOCK INTERVIEW -->
+            <a
+                href="{{ url_for('mock_interview') }}"
+                class="dashboard-module-card"
+            >
+
+                <div class="dashboard-module-icon mock-icon">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+
+                <div class="dashboard-module-content">
+
+                    <h3>
+                        Mock Interview
+                    </h3>
+
+                    <p>
+                        Practice a real interview experience
+                        and evaluate your answers.
+                    </p>
+
+                    <span class="dashboard-module-link">
+                        Start Mock Interview
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= RECENT ACTIVITY ================= -->
+    <section class="dashboard-section recent-section">
+
+        <div class="dashboard-section-heading">
+
+            <div>
+
+                <span class="section-mini-label">
+                    Your Activity
+                </span>
+
+                <h2>
+                    Recent Quiz Attempts
+                </h2>
+
+                <p>
+                    Review your latest practice sessions.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        {% if recent %}
+
+        <div class="recent-table-wrapper">
+
+            <table class="recent-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Category</th>
+                        <th>Score</th>
+                        <th>Performance</th>
+                        <th>Date</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for attempt in recent %}
+
+                    <tr>
+
+                        <!-- CATEGORY -->
+                        <td>
+
+                            <div class="activity-category">
+
+                                {% if attempt["category"] == "Technical" %}
+
+                                <span class="activity-icon technical-small">
+                                    <i class="fa-solid fa-code"></i>
+                                </span>
+
+                                {% elif attempt["category"] == "Aptitude" %}
+
+                                <span class="activity-icon aptitude-small">
+                                    <i class="fa-solid fa-calculator"></i>
+                                </span>
+
+                                {% else %}
+
+                                <span class="activity-icon">
+                                    <i class="fa-solid fa-clipboard-check"></i>
+                                </span>
+
+                                {% endif %}
+
+                                <span>
+                                    {{ attempt["category"] }}
+                                </span>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- SCORE -->
+                        <td>
+
+                            <strong class="activity-score">
+                                {{ attempt["score"] }} / {{ attempt["total"] }}
+                            </strong>
+
+                        </td>
+
+
+                        <!-- PERFORMANCE -->
+                        <td>
+
+                            {% if attempt["total"] > 0 %}
+
+                                {% set percentage =
+                                    (attempt["score"] / attempt["total"]) * 100
+                                %}
+
+                                {% if percentage >= 80 %}
+
+                                <span class="performance-badge performance-good">
+                                    Excellent
+                                </span>
+
+                                {% elif percentage >= 60 %}
+
+                                <span class="performance-badge performance-average">
+                                    Good
+                                </span>
+
+                                {% elif percentage >= 40 %}
+
+                                <span class="performance-badge performance-improve">
+                                    Needs Practice
+                                </span>
+
+                                {% else %}
+
+                                <span class="performance-badge performance-low">
+                                    Keep Practicing
+                                </span>
+
+                                {% endif %}
+
+                            {% else %}
+
+                                <span class="performance-badge performance-low">
+                                    Not Available
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- DATE -->
+                        <td>
+
+                            <span class="activity-date">
+                                {{ attempt["attempted_at"] }}
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        {% else %}
+
+        <!-- EMPTY STATE -->
+        <div class="dashboard-empty-state">
+
+            <div class="empty-state-icon">
+                <i class="fa-solid fa-chart-simple"></i>
+            </div>
+
+            <h3>
+                No quiz attempts yet
+            </h3>
+
+            <p>
+                Start your first Technical or Aptitude quiz
+                to see your progress here.
+            </p>
+
+            <div class="empty-state-actions">
+
+                <a
+                    href="{{ url_for('technical') }}"
+                    class="dashboard-action-btn"
+                >
+                    <i class="fa-solid fa-code"></i>
+                    Technical Quiz
+                </a>
+
+                <a
+                    href="{{ url_for('aptitude') }}"
+                    class="dashboard-action-btn secondary-action"
+                >
+                    <i class="fa-solid fa-calculator"></i>
+                    Aptitude Quiz
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- ================= SMART PREPARATION TIP ================= -->
+    <section class="dashboard-tip">
+
+        <div class="dashboard-tip-icon">
+            <i class="fa-solid fa-lightbulb"></i>
+        </div>
+
+        <div class="dashboard-tip-content">
+
+            <span>
+                Smart Preparation Tip
+            </span>
+
+            <h3>
+                Practice consistently instead of memorizing answers.
+            </h3>
+
+            <p>
+                Try different questions, review your mistakes,
+                and use Mock Interview to practice explaining
+                your answers confidently.
+            </p>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}SmartInterview{% endblock %}
+    </title>
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- Main CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/admin.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+
+            <!-- LOGO -->
+
+            <a href="{{ url_for('home') }}" class="brand">
+
+                <div class="logo-mark">
+
+                    <div class="graduation-cap">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+
+                    <div class="logo-s">
+                        S
+                    </div>
+
+                </div>
+
+
+                <div class="brand-text">
+
+                    <div class="brand-name">
+                    <span class="brand-smart">Smart</span><span class="brand-interview">Interview</span>
+                    </div>
+
+                    <div class="brand-tagline">
+                        Learn · Practice · Get Hired
+                    </div>
+
+                </div>
+
+            </a>
+
+
+            <!-- NAVIGATION -->
+
+            <nav class="nav-links">
+
+                <a href="{{ url_for('home') }}">
+                    Home
+                </a>
+
+
+                {% if current_user %}
+
+                    {% if current_user.role == 'admin' %}
+
+                        <a href="{{ url_for('admin_dashboard') }}">
+                            Admin Dashboard
+                        </a>
+
+                    {% else %}
+
+                        <a href="{{ url_for('dashboard') }}">
+                            Dashboard
+                        </a>
+
+                        <a href="{{ url_for('technical') }}">
+                            Technical
+                        </a>
+
+                        <a href="{{ url_for('hr') }}">
+                            HR Preparation
+                        </a>
+
+                        <a href="{{ url_for('aptitude') }}">
+                            Aptitude
+                        </a>
+
+                        <a href="{{ url_for('mock_interview') }}">
+                            Mock Interview
+                        </a>
+
+                        <a href="{{ url_for('profile') }}">
+                            Profile
+                        </a>
+
+                    {% endif %}
+
+                    <a href="#" onclick="openLogoutModal(); return false;">
+                        Logout
+                    </a>
+
+                {% else %}
+
+                    <a href="{{ url_for('login') }}">
+                        Login
+                    </a>
+
+                    <a
+                        href="{{ url_for('register') }}"
+                        class="nav-cta"
+                    >
+                        Get Started
+                    </a>
+
+                {% endif %}
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= FLASH MESSAGES ================= -->
+
+    <div class="flash-container">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                {% for category, message in messages %}
+
+                    <div class="flash-message {{ category }}">
+
+                        <span>
+                            {{ message }}
+                        </span>
+
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+    </div>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main>
+
+        {% block content %}
+
+        {% endblock %}
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <div class="footer-logo">
+
+                    <div class="logo-mark">
+
+                        <div class="graduation-cap">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+
+                        <div class="logo-s">
+                            S
+                        </div>
+
+                    </div>
+
+                    <span>
+                        SmartInterview
+                    </span>
+
+                </div>
+
+
+                <p>
+                    Prepare smarter. Practice better. Interview with confidence.
+                </p>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    © 2026 SmartInterview. All rights reserved.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script
+        src="{{ url_for('static', filename='js/script.js') }}">
+    </script>
+
+<!-- Logout Confirmation Modal -->
+<div id="logoutModal" class="logout-overlay">
+
+    <div class="logout-modal">
+
+        <button class="logout-close" onclick="closeLogoutModal()">
+            &times;
+        </button>
+
+        <div class="logout-icon">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </div>
+
+        <h2>Logout Confirmation</h2>
+
+        <p>
+            Are you sure you want to logout from your account?
+        </p>
+
+        <div class="logout-actions">
+
+            <button
+                type="button"
+                class="logout-cancel"
+                onclick="closeLogoutModal()">
+                Cancel
+            </button>
+
+            <a
+                href="{{ url_for('logout') }}"
+                class="logout-confirm">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

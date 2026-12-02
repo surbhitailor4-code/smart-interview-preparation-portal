@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+
+{% block title %}Quiz Result | SmartInterview{% endblock %}
+
+{% block content %}
+
+<div class="page-container quiz-result-page">
+
+    <!-- RESULT HEADER -->
+    <div class="result-header">
+
+        <span class="quiz-badge">
+            {{ category }} Quiz Completed
+        </span>
+
+        <h1>Quiz Result</h1>
+
+        <p>
+            Review your performance and understand where you can improve.
+        </p>
+
+    </div>
+
+
+    <!-- SCORE CARD -->
+    <div class="score-card">
+
+        <div class="score-main">
+            <span class="score-label">Your Score</span>
+
+            <div class="score-value">
+                {{ score }} / {{ total }}
+            </div>
+
+            <div class="score-percentage">
+                {% if total > 0 %}
+                    {{ ((score / total) * 100)|round(0)|int }}%
+                {% else %}
+                    0%
+                {% endif %}
+            </div>
+        </div>
+
+
+        <div class="score-stats">
+
+            <div class="result-stat">
+                <span class="stat-number correct-number">
+                    {{ score }}
+                </span>
+                <span class="stat-label">
+                    Correct
+                </span>
+            </div>
+
+            <div class="result-stat">
+                <span class="stat-number wrong-number">
+                    {{ total - score }}
+                </span>
+                <span class="stat-label">
+                    Incorrect
+                </span>
+            </div>
+
+            <div class="result-stat">
+                <span class="stat-number">
+                    {{ total }}
+                </span>
+                <span class="stat-label">
+                    Questions
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- REVIEW -->
+    <div class="review-section">
+
+        <div class="review-heading">
+            <h2>Question-wise Review</h2>
+
+            <p>
+                Check your answers and learn from the explanations.
+            </p>
+        </div>
+
+
+        {% for item in review_data %}
+
+        <div class="review-card {% if item.is_correct %}review-correct{% else %}review-wrong{% endif %}">
+
+            <!-- QUESTION TOP -->
+            <div class="review-top">
+
+                <div>
+                    <span class="review-question-number">
+                        Question {{ loop.index }}
+                    </span>
+
+                    <span class="review-topic">
+                        {{ item.topic }}
+                    </span>
+                </div>
+
+                <span class="review-difficulty {{ item.difficulty|lower }}">
+                    {{ item.difficulty }}
+                </span>
+
+            </div>
+
+
+            <!-- QUESTION -->
+            <h3 class="review-question">
+                {{ item.question }}
+            </h3>
+
+
+            <!-- YOUR ANSWER -->
+            <div class="answer-box">
+
+                <div class="answer-title">
+                    <span class="answer-icon">
+                        {% if item.is_correct %}
+                            ✓
+                        {% else %}
+                            ✕
+                        {% endif %}
+                    </span>
+
+                    Your Answer
+                </div>
+
+                <div class="answer-text
+                    {% if item.is_correct %}
+                        answer-correct
+                    {% else %}
+                        answer-wrong
+                    {% endif %}
+                ">
+                    {% if item.selected_answer %}
+                        {{ item.selected_answer }}
+                    {% else %}
+                        Not Answered
+                    {% endif %}
+                </div>
+
+            </div>
+
+
+            <!-- CORRECT ANSWER -->
+            <div class="answer-box correct-answer-box">
+
+                <div class="answer-title">
+                    <span class="answer-icon correct-icon">
+                        ✓
+                    </span>
+
+                    Correct Answer
+                </div>
+
+                <div class="answer-text answer-correct">
+                    {{ item.correct_answer }}
+                </div>
+
+            </div>
+
+
+            <!-- EXPLANATION -->
+            {% if item.explanation %}
+
+            <div class="explanation-box">
+
+                <div class="explanation-title">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    Explanation
+                </div>
+
+                <p>
+                    {{ item.explanation }}
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- ACTIONS -->
+    <div class="result-actions">
+
+        {% if category == "Technical" %}
+
+        <a
+            href="{{ url_for('technical') }}"
+            class="result-btn primary-result-btn"
+        >
+            <i class="fa-solid fa-code"></i>
+            Try Technical Again
+        </a>
+
+        {% elif category == "Aptitude" %}
+
+        <a
+            href="{{ url_for('aptitude') }}"
+            class="result-btn primary-result-btn"
+        >
+            <i class="fa-solid fa-calculator"></i>
+            Try Aptitude Again
+        </a>
+         daksh
+        {% endif %}
+
+daksh 
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="result-btn  secondary-result-btn"
+        >daksh
+            <i class="fa-solid fa-chart-line"></i>
+            View Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,270 @@
+{% extends "base.html" %}
+
+{% block title %}SmartInterview | Interview Preparation{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-container">
+
+        <!-- LEFT -->
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                ✦ Your Career, Our Priority
+            </div>
+
+            <h1>
+                Prepare with Confidence.
+                <span>Perform Your Best.</span>
+            </h1>
+
+            <p>
+                SmartInterview is your all-in-one platform to practice
+                technical skills, HR questions, aptitude tests and mock
+                interviews — helping you become job ready, step by step.
+            </p>
+
+            {% if current_user %}
+
+            <a href="{{ url_for('dashboard') }}" class="primary-btn">
+                Start Learning
+                <span>→</span>
+            </a>
+
+            {% else %}
+
+            <a href="{{ url_for('register') }}" class="primary-btn">
+                Start Learning
+                <span>→</span>
+            </a>
+
+            {% endif %}
+
+
+            <!-- FEATURE LIST -->
+
+            <div class="home-features">
+
+                <div class="home-feature">
+                    <div class="feature-icon purple-icon">
+                        &lt;/&gt;
+                    </div>
+
+                    <h3>Technical Skills</h3>
+
+                    <p>Practice coding & core concepts</p>
+                </div>
+
+
+                <div class="home-feature">
+                    <div class="feature-icon pink-icon">
+                        ♟
+                    </div>
+
+                    <h3>HR Preparation</h3>
+
+                    <p>Common questions & interview tips</p>
+                </div>
+
+
+                <div class="home-feature">
+                    <div class="feature-icon green-icon">
+                        ▥
+                    </div>
+
+                    <h3>Aptitude</h3>
+
+                    <p>Improve logic & problem solving</p>
+                </div>
+
+
+                <div class="home-feature">
+                    <div class="feature-icon rose-icon">
+                        ▶
+                    </div>
+
+                    <h3>Mock Interview</h3>
+
+                    <p>Build confidence with practice</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT VISUAL -->
+
+        <div class="hero-visual">
+
+            <div class="soft-circle circle-one"></div>
+            <div class="soft-circle circle-two"></div>
+
+
+            <!-- PRACTICE CARD -->
+
+            <div class="floating-card card-top-left">
+
+                <div class="floating-icon purple-icon">
+                    &lt;/&gt;
+                </div>
+
+                <div>
+                    <strong>Practice Coding</strong>
+                    <small>Technical Skills</small>
+
+                    <div class="mini-line">
+                        <span></span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- HR CARD -->
+
+            <div class="floating-card card-top-right">
+
+                <div class="floating-icon pink-icon">
+                    ♟
+                </div>
+
+                <div>
+                    <strong>HR Questions</strong>
+                    <small>Interview Ready</small>
+
+                    <div class="mini-line">
+                        <span></span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- APTITUDE CARD -->
+
+            <div class="floating-card card-bottom-left">
+
+                <div class="floating-icon green-icon">
+                    ▥
+                </div>
+
+                <div>
+                    <strong>Aptitude Tests</strong>
+                    <small>Improve Logic</small>
+
+                    <div class="mini-line">
+                        <span></span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- MOCK CARD -->
+
+            <div class="floating-card card-bottom-right">
+
+                <div class="floating-icon rose-icon">
+                    ▶
+                </div>
+
+                <div>
+                    <strong>Mock Interviews</strong>
+                    <small>Build Confidence</small>
+
+                    <div class="mini-line">
+                        <span></span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- CENTER BRAND VISUAL -->
+
+            <div class="career-visual">
+
+                <div class="visual-message">
+                    <span>Better</span>
+                    <span>Opportunities</span>
+                    <span>Ahead ♥</span>
+                </div>
+
+
+                <div class="person">
+
+                    <div class="hair"></div>
+
+                    <div class="face">
+                        <div class="eye eye-left"></div>
+                        <div class="eye eye-right"></div>
+                    </div>
+
+                    <div class="body"></div>
+
+                    <div class="arm"></div>
+
+                </div>
+
+
+                <!-- LAPTOP -->
+
+                <div class="visual-laptop">
+
+                    <div class="laptop-screen">
+
+                        <div class="laptop-logo">
+                            S
+                        </div>
+
+                    </div>
+
+                    <div class="laptop-base"></div>
+
+                </div>
+
+
+                <!-- PLANT -->
+
+                <div class="visual-plant">
+
+                    <div class="plant-leaf leaf-a"></div>
+                    <div class="plant-leaf leaf-b"></div>
+                    <div class="plant-leaf leaf-c"></div>
+
+                    <div class="plant-pot"></div>
+
+                </div>
+
+
+                <!-- BOOKS -->
+
+                <div class="visual-books">
+
+                    <div>TECHNICAL</div>
+                    <div>HR</div>
+                    <div>APTITUDE</div>
+                    <div>MOCK INTERVIEW</div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="section-label">
+        <span></span>
+        FEATURES
+        <span></span>
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,437 @@
+{% extends "base.html" %}
+
+{% block title %}Mock Interview - SmartInterview{% endblock %}
+
+{% block content %}
+
+<div class="page-container mock-page">
+
+    {% if mock_result %}
+
+    <!-- =========================
+         FINAL RESULT
+    ========================== -->
+    <section class="mock-result-card">
+
+        <div class="mock-result-icon">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+
+        <p class="section-kicker">INTERVIEW COMPLETE</p>
+
+        <h1>Mock Interview Result</h1>
+
+        <p class="mock-result-subtitle">
+            Your answers have been reviewed.
+        </p>
+
+        <div class="mock-score-circle">
+            <span class="mock-score-number">{{ overall_score }}</span>
+            <span class="mock-score-total">/10</span>
+        </div>
+
+        <div class="mock-result-info">
+
+            <div>
+                <strong>{{ answered_questions }}</strong>
+                <span>Questions Answered</span>
+            </div>
+
+            <div>
+                <strong>{{ interview_type }}</strong>
+                <span>Interview Type</span>
+            </div>
+
+        </div>
+
+        {% if feedback %}
+
+        <div class="mock-feedback-box">
+
+            <div class="mock-feedback-heading">
+                <i class="fa-solid fa-lightbulb"></i>
+                Final Feedback
+            </div>
+
+            <div class="mock-feedback-text">
+                {{ feedback|safe }}
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        <div class="mock-result-actions">
+
+            <a href="{{ url_for('mock_interview') }}" class="btn btn-primary">
+
+                <i class="fa-solid fa-rotate-right"></i>
+                Practice Again
+
+            </a>
+
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+
+                Dashboard
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    {% elif interview_data %}
+
+    <!-- =========================
+         INTERVIEW QUESTION
+    ========================== -->
+
+    <section class="mock-header-section">
+
+        <div>
+
+            <p class="section-kicker">
+                PRACTICE INTERVIEW
+            </p>
+
+            <h1>{{ interview_type }}</h1>
+
+            <p>
+                Answer the question in your own words and check your answer.
+            </p>
+
+        </div>
+
+        <a href="{{ url_for('mock_interview') }}" class="mock-back-link">
+
+            <i class="fa-solid fa-arrow-left"></i>
+            Change Interview
+
+        </a>
+
+    </section>
+
+
+    <section class="mock-interview-card">
+
+        <!-- Progress -->
+        <div class="mock-progress-top">
+
+            <span>
+                Question {{ question_number }} of {{ total_questions }}
+            </span>
+
+            <span>
+                {{ ((question_number / total_questions) * 100)|round(0)|int }}%
+            </span>
+
+        </div>
+
+
+        <div class="mock-progress-track">
+
+            <div class="mock-progress-fill"
+                data-progress="{{ ((question_number / total_questions) * 100)|round(0)|int }}">
+            </div>
+
+        </div>
+        <script>
+            const progressFill = document.querySelector(".mock-progress-fill");
+
+            if (progressFill) {
+                progressFill.style.width =
+                    progressFill.dataset.progress + "%";
+            }
+        </script>
+
+
+        <!-- Question -->
+        <div class="mock-question-box">
+
+            <div class="mock-question-number">
+                Q{{ question_number }}
+            </div>
+
+            <div>
+
+                <p class="mock-question-label">
+                    Interview Question
+                </p>
+
+                <h2>
+                    {{ question }}
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <!-- Answer Form -->
+        <form method="POST" class="mock-answer-form">
+
+            <input type="hidden" name="interview_type" value="{{ interview_type }}">
+
+            <input type="hidden" name="question_number" value="{{ question_number }}">
+
+
+            <label for="answer">
+                Your Answer
+            </label>
+
+            <p class="mock-answer-help">
+                Write your answer naturally. Give the main point, reason,
+                and example when suitable.
+            </p>
+
+
+            <textarea id="answer" name="answer" rows="9" class="mock-answer-textarea"
+                placeholder="Write your answer here..." required>{{ answer|default('') }}</textarea>
+
+
+            <div class="mock-answer-bottom">
+
+                <span class="mock-writing-tip">
+
+                    <i class="fa-solid fa-pen"></i>
+
+                    Be clear and answer directly.
+
+                </span>
+
+
+                <button type="submit" class="btn btn-primary mock-check-btn">
+
+                    <i class="fa-solid fa-check"></i>
+
+                    Check Answer
+
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- =========================
+             ANSWER FEEDBACK
+        ========================== -->
+
+        {% if previous_feedback %}
+
+        <div class="mock-feedback-box mock-instant-feedback">
+
+            <div class="mock-feedback-heading">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                Answer Review
+
+            </div>
+
+
+            {% if previous_score is defined %}
+
+            <div class="mock-feedback-score">
+
+                Score:
+
+                <strong>
+                    {{ previous_score }}/10
+                </strong>
+
+            </div>
+
+            {% endif %}
+
+
+            <div class="mock-feedback-text">
+
+                {{ previous_feedback|safe }}
+
+            </div>
+
+
+            {% if next_question %}
+
+            <form method="GET" action="{{ url_for('mock_interview') }}" class="mock-next-form">
+
+                <input type="hidden" name="type" value="{{ interview_type }}">
+
+                <input type="hidden" name="question_number" value="{{ question_number + 1 }}">
+
+                <button type="submit" class="btn btn-primary">
+
+                    Next Question
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+            {% else %}
+
+            <form method="GET" action="{{ url_for('mock_interview') }}">
+
+                <input type="hidden" name="type" value="{{ interview_type }}">
+
+                <input type="hidden" name="finish" value="1">
+
+                <button type="submit" class="btn btn-primary">
+
+                    View Final Result
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+    {% else %}
+
+    <!-- =========================
+         INTERVIEW TYPE SELECTION
+    ========================== -->
+
+    <section class="mock-header-section">
+
+        <div>
+
+            <p class="section-kicker">
+                PRACTICE INTERVIEW
+            </p>
+
+            <h1>Mock Interview</h1>
+
+            <p>
+                Choose an interview type and practice realistic interview questions.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <section class="mock-type-grid">
+
+
+        <!-- HR INTERVIEW -->
+        <a href="{{ url_for('mock_interview', type='HR Interview') }}" class="mock-type-card">
+
+            <div class="mock-type-icon">
+
+                <i class="fa-solid fa-users"></i>
+
+            </div>
+
+
+            <div class="mock-type-content">
+
+                <h3>
+                    HR Interview
+                </h3>
+
+                <p>
+                    Practice communication, teamwork, career goals,
+                    workplace situations and HR questions.
+                </p>
+
+                <span class="mock-start-link">
+
+                    Start Practice
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </span>
+
+            </div>
+
+        </a>
+
+
+        <!-- TECHNICAL INTERVIEW -->
+        <a href="{{ url_for('mock_interview', type='Technical Interview') }}" class="mock-type-card">
+
+            <div class="mock-type-icon">
+
+                <i class="fa-solid fa-code"></i>
+
+            </div>
+
+
+            <div class="mock-type-content">
+
+                <h3>
+                    Technical Interview
+                </h3>
+
+                <p>
+                    Practice programming, web development,
+                    database, Python and cloud questions.
+                </p>
+
+                <span class="mock-start-link">
+
+                    Start Practice
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </span>
+
+            </div>
+
+        </a>
+
+
+        <!-- GENERAL FRESHER -->
+        <a href="{{ url_for('mock_interview', type='General Fresher') }}" class="mock-type-card">
+
+            <div class="mock-type-icon">
+
+                <i class="fa-solid fa-user-graduate"></i>
+
+            </div>
+
+
+            <div class="mock-type-content">
+
+                <h3>
+                    General Fresher
+                </h3>
+
+                <p>
+                    Practice problem-solving, learning ability,
+                    workplace situations and fresher questions.
+                </p>
+
+                <span class="mock-start-link">
+
+                    Start Practice
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </span>
+
+            </div>
+
+        </a>
+
+
+    </section>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
