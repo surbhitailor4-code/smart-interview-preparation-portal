@@ -1320,6 +1320,49 @@ def register():
     )
 
 
+
+@app.route("/temporary-admin-setup", methods=["GET", "POST"])
+def temporary_admin_setup():
+    import secrets
+
+    if request.method == "POST":
+        token = request.form.get("token", "")
+        email = request.form.get("email", "").strip().lower()
+
+        correct_token = os.environ.get("ADMIN_SETUP_TOKEN", "")
+
+        if not correct_token or not secrets.compare_digest(token, correct_token):
+            return "Invalid setup token", 403
+
+        connection = get_db()
+
+        user = connection.execute(
+            "SELECT id FROM users WHERE email = ?",
+            (email,)
+        ).fetchone()
+
+        if not user:
+            connection.close()
+            return "Account not found. Register on the live website first."
+
+        connection.execute(
+            "UPDATE users SET role = 'admin' WHERE email = ?",
+            (email,)
+        )
+        connection.commit()
+        connection.close()
+
+        return "Admin role updated. Please remove this temporary route."
+
+    return """
+    <form method="POST">
+        <input name="email" type="email" placeholder="Your registered email" required>
+        <input name="token" type="password" placeholder="Setup token" required>
+        <button type="submit">Make Admin</button>
+    </form>
+    """
+
+
 # ============================================================
 # LOGIN
 # ============================================================
